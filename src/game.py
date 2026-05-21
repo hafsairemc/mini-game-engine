@@ -12,6 +12,12 @@ class Game:
         self.entities.append(entity)
         return entity
 
+    def replace_entity(self, old_entity, new_entity):
+        for index, entity in enumerate(self.entities):
+            if entity is old_entity:
+                self.entities[index] = new_entity
+                return
+
     def remove_dead(self):
         alive = []
         for e in self.entities:
